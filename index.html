@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>랜덤 팝업 체험</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    background: url('background.png') center/contain no-repeat;
+  }
+  #popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    width: 800px; /* 원하는 크기로 설정 가능 */
+    z-index: 1000;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- 팝업 이미지 -->
+<img id="popup" src="popup1.png">
+
+<script>
+  const popup = document.getElementById('popup');
+  const popups = [
+    'popup1.png','popup2.png','popup3.png','popup4.png',
+    'popup5.png','popup6.png','popup7.png','popup8.png'
+  ];
+
+  // 배경 클릭 시 랜덤 팝업
+  document.body.addEventListener('click', (e) => {
+    if(e.target.id === 'popup') return; // 팝업 클릭은 무시
+    const randomIndex = Math.floor(Math.random() * popups.length);
+    popup.src = popups[randomIndex];
+    popup.style.display = 'block';
+  });
+
+  // 팝업 클릭 시 닫기
+  popup.addEventListener('click', () => {
+    popup.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
